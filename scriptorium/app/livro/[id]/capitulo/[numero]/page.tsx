@@ -2,11 +2,19 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import LeituraBackground from "@/components/LeituraBackground";
 import BackButton from "@/components/BackButton";
+import TextoCapitulo from "@/components/TextoCapitulo";
 
 export const dynamic = "force-dynamic";
 
-export default async function LerCapitulo({ params }: { params: Promise<{ id: string; numero: string }> }) {
+export default async function LerCapitulo({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string; numero: string }>;
+  searchParams: Promise<{ continuar?: string }>;
+}) {
   const { id, numero: numeroStr } = await params;
+  const { continuar } = await searchParams;
   const numero = parseInt(numeroStr, 10);
   const { data: cap } = await supabase
     .from("capitulos").select("*").eq("livro_id", id).eq("numero", numero).single();
@@ -29,22 +37,12 @@ export default async function LerCapitulo({ params }: { params: Promise<{ id: st
           <h1 className="font-title mt-3 text-3xl text-[#e6c98a] sm:text-4xl">{cap.titulo}</h1>
           <div className="mt-4 h-px w-40 bg-gradient-to-r from-[#c9a86a] to-transparent" />
 
-          <div className="mt-10">
-            {paragrafos.map((p: string, i: number) => (
-              <p
-                key={i}
-                className={
-                  "mb-6 text-justify text-lg leading-8 text-[#e8e3d8]/95 [hyphens:auto] sm:text-xl sm:leading-9 " +
-                  (i === 0
-                    ? "first-letter:font-title first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-[#e6c98a] "
-                    : "") +
-                  (p.startsWith("—") ? "italic pl-6 text-[#e8e3d8]/90 " : "")
-                }
-              >
-                {p}
-              </p>
-            ))}
-          </div>
+          <TextoCapitulo
+            livroId={id}
+            numero={numero}
+            paragrafos={paragrafos}
+            autoRolar={continuar === "1"}
+          />
         </div>
 
         <nav className="mt-8 flex items-center justify-between gap-3">

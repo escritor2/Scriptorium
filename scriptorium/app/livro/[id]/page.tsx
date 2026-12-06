@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import BackButton from "@/components/BackButton";
-
+import BotaoContinuar from "@/components/BotaoContinuar";
 export const dynamic = "force-dynamic";
 
 export default async function PaginaLivro({ params }: { params: Promise<{ id: string }> }) {
@@ -29,6 +29,7 @@ export default async function PaginaLivro({ params }: { params: Promise<{ id: st
           <p className="mt-6 text-lg leading-relaxed text-[#e8e3d8]/90">{livro.descricao}</p>
         </div>
       </div>
+      <BotaoContinuar livroId={id} numeros={(capitulos ?? []).map((c) => c.numero as number)} />
       <div className="mt-14">
         <h2 className="font-title mb-6 text-xl tracking-[0.25em] text-[#e6c98a]">CAPÍTULOS</h2>
         {(capitulos ?? []).length === 0 ? (
