@@ -1,5 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
+import BackButton from "@/components/BackButton";
+import BotaoContinuar from "@/components/BotaoContinuar";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +15,7 @@ export default async function PaginaLivro({ params }: { params: Promise<{ id: st
 
   return (
     <section className="mx-auto max-w-4xl px-6 py-16">
+      <BackButton fallbackHref="/livros" />
       <div className="grid gap-10 sm:grid-cols-[240px_1fr]">
         {livro.capa_url ? (
           <img src={livro.capa_url} alt={"Capa de " + livro.titulo} className="w-full rounded border border-[#c9a86a]/40 object-cover" />
@@ -25,6 +28,7 @@ export default async function PaginaLivro({ params }: { params: Promise<{ id: st
           <p className="font-title text-[0.65rem] tracking-[0.3em] text-[#c9a86a]">{livro.genero ?? "SEM GÊNERO"}</p>
           <h1 className="font-title mt-2 text-3xl tracking-widest text-[#e6c98a]">{livro.titulo}</h1>
           <p className="mt-6 text-lg leading-relaxed text-[#e8e3d8]/90">{livro.descricao}</p>
+          <BotaoContinuar livroId={id} numeros={(capitulos ?? []).map((c) => c.numero as number)} />
         </div>
       </div>
       <div className="mt-14">
