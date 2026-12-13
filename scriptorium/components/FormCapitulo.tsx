@@ -1,16 +1,48 @@
 "use client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Capitulo } from "@/lib/types";
 
 export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
   const router = useRouter();
+  const taRef = useRef<HTMLTextAreaElement | null>(null);
   const [titulo, setTitulo] = useState(capitulo.titulo);
   const [conteudo, setConteudo] = useState(capitulo.conteudo);
   const [salvando, setSalvando] = useState(false);
   const [apagando, setApagando] = useState(false);
   const [erro, setErro] = useState("");
+
+  // rascunho automático no navegador
+  useEffect(() => {
+    const rasc = localStorage.getItem("rascunho-" + capitulo.id);
+    if (rasc) setConteudo(rasc);
+  }, [capitulo.id]);
+  useEffect(() => {
+    localStorage.setItem("rascunho-" + capitulo.id, conteudo);
+  }, [conteudo, capitulo.id]);
+
+  function envolver(prefixo: string, sufixo: string) {
+    const ta = taRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const sel = conteudo.slice(start, end);
+    const novo = conteudo.slice(0, start) + prefixo + sel + sufixo + conteudo.slice(end);
+    setConteudo(novo);
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.selectionStart = start + prefixo.length;
+      ta.selectionEnd = end + prefixo.length;
+    });
+  }
+
+  function inserirSeparador() {
+    const ta = taRef.current;
+    const pos = ta ? ta.selectionStart : conteudo.length;
+    const sep = "\n\n* * *\n\n";
+    setConteudo(conteudo.slice(0, pos) + sep + conteudo.slice(pos));
+  }
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -27,6 +59,7 @@ export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
       setSalvando(false);
       return;
     }
+    localStorage.removeItem("rascunho-" + capitulo.id);
     router.push("/autor/livro/" + capitulo.livro_id + "/editar");
     router.refresh();
   }
@@ -54,8 +87,14 @@ export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
         required
         className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none focus:border-[#e6c98a]"
       />
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => envolver("**", "**")} className="placa placa-escura">NEGRITO</button>
+        <button type="button" onClick={() => envolver("*", "*")} className="placa placa-escura">ITÁLICO</button>
+        <button type="button" onClick={inserirSeparador} className="placa placa-escura">SEPARADOR DE CENA</button>
+      </div>
       <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">TEXTO DO CAPÍTULO *</label>
       <textarea
+        ref={taRef}
         value={conteudo}
         onChange={(e) => setConteudo(e.target.value)}
         required

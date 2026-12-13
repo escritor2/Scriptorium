@@ -3,6 +3,8 @@ import Link from "next/link";
 import LeituraBackground from "@/components/LeituraBackground";
 import BackButton from "@/components/BackButton";
 import TextoCapitulo from "@/components/TextoCapitulo";
+import ComentariosCapitulo from "@/components/ComentariosCapitulo";
+import EnvoltorioLeitura from "@/components/EnvoltorioLeitura";
 
 export const dynamic = "force-dynamic";
 
@@ -34,15 +36,18 @@ export default async function LerCapitulo({
         <BackButton fallbackHref={"/livro/" + id} />
         <div className="rounded-lg border border-[#c9a86a]/25 bg-[#0d1428]/85 p-8 shadow-[0_0_60px_rgba(0,0,0,0.6)] backdrop-blur-sm sm:p-12">
           <p className="font-title text-xs tracking-[0.35em] text-[#c9a86a]">CAPÍTULO {numero}</p>
-          <h1 className="font-title mt-3 text-3xl text-[#e6c98a] sm:text-4xl">{cap.titulo}</h1>
+          <h1 className="font-title mt-3 text-4xl text-[#e6c98a] sm:text-5xl drop-shadow-[0_0_20px_rgba(201,168,106,0.25)]">{cap.titulo}</h1>
           <div className="mt-4 h-px w-40 bg-gradient-to-r from-[#c9a86a] to-transparent" />
 
-          <TextoCapitulo
-            livroId={id}
-            numero={numero}
-            paragrafos={paragrafos}
-            autoRolar={continuar === "1"}
-          />
+          <EnvoltorioLeitura>
+            <TextoCapitulo
+              livroId={id}
+              numero={numero}
+              paragrafos={paragrafos}
+              autoRolar={continuar === "1"}
+            />
+            <ComentariosCapitulo capituloId={cap.id} />
+          </EnvoltorioLeitura>
         </div>
 
         <nav className="mt-8 flex items-center justify-between gap-3">
