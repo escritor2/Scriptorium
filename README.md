@@ -1,24 +1,9 @@
 # 📖 Scriptorium
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Author-Gabriel%20Ferreira-gold?style=for-the-badge" alt="Author">
-  <img src="https://img.shields.io/badge/Genre-Fantasy%20%26%20Fiction-purple?style=for-the-badge" alt="Genre">
-  <img src="https://img.shields.io/badge/Status-In%20Development-blue?style=for-the-badge" alt="Status">
-</p>
+Biblioteca mágica e acervo literário de **Gabriel Ferreira**: um espaço para publicar, organizar e ler obras de ficção e fantasia, com visual de biblioteca impossível — pergaminho, tinta e mistério.
 
----
+## Obras em destaque
 
-## 🌟 Sobre o Projeto
-
-**Scriptorium** é o refúgio digital e acervo literário dedicado ao desenvolvimento, organização e exibição das obras de ficção e fantasia do autor **Gabriel Ferreira**. 
-
-O projeto funciona como uma biblioteca interativa e um espaço de imersão onde leitores e colaboradores podem explorar universos fantásticos, mapas, tomos de sabedoria e as crônicas dos livros publicados e em desenvolvimento.
-
----
-
-## 📚 Obras e Séries
-
-### Obras em Destaque
 - **O Canto das Araras: Os Fios do Destino**
 - **O Som da Sombra**
 - **A Dança do Relógio**
@@ -26,28 +11,41 @@ O projeto funciona como uma biblioteca interativa e um espaço de imersão onde 
 - **A Porta das Sombras: O Mapa da Alma**
 - **A Tessitura dos Sonhos: A Canção Final**
 
----
+## O que o site tem
 
-## 🎨 Recursos & Experiência do Leitor
+- Home, biblioteca e página de cada livro.
+- Leitura de capítulos.
+- Perfil do autor, login e cadastro.
+- Painel do autor para criar e editar livros e capítulos.
+- Campos de escrita claros/escuros alternáveis, com preferência salva no navegador.
 
-- **Cores & Capas Fantásticas:** Design visual temático e capas estilizadas em alta definição.
-- **Modo de Leitura Imersivo:** Experiência visual serena e focada na leitura, com fundos escuros e detalhes rúnicos sutis.
-- **Lore & Worldbuilding:** Detalhamento do universo, sistemas de magia, cronologia e personagens das obras.
+## Tecnologias
 
----
+- Next.js 16 e React 19
+- TypeScript
+- Tailwind CSS 4
+- Supabase
 
-## 🛠️ Tecnologias Utilizadas
+## Como rodar localmente
 
-Este projeto foi construído utilizando tecnologias modernas de desenvolvimento web front-end:
+O aplicativo fica na pasta `scriptorium/`:
 
-- **HTML5:** Estrutura semântica do acervo e páginas de leitura.
-- **CSS3:** Estilização customizada, efeitos visuais fantásticos e modo de leitura adaptativo.
-- **JavaScript:** Interatividade, navegação dinâmica e alternância de temas/modos de leitura.
+```bash
+git clone https://github.com/escritor2/Scriptorium.git
+cd Scriptorium/scriptorium
+npm install
+npm run dev
+```
 
----
+É necessário configurar as variáveis do Supabase em `.env.local` dentro de `scriptorium/` (esse arquivo não vai para o Git). Sem ele, as telas que dependem do banco não carregam os dados reais.
 
-## 🚀 Como Executar o Projeto Localmente
+Scripts disponíveis: `npm run dev`, `npm run build`, `npm run start` e `npm run lint`.
 
-1. **Clone o repositório:**
-   ```bash
-   git clone [https://github.com/escritor2/Scriptorium.git](https://github.com/escritor2/Scriptorium.git)
+## Estrutura
+
+```text
+scriptorium/
+  app/          rotas e páginas (home, livros, leitura, autor)
+  components/   componentes de interface
+  lib/          integrações e utilidades (Supabase)
+```

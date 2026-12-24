@@ -1,0 +1,21 @@
+# Dependências e build (vale também para scriptorium/)
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Ambiente e segredos locais
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs, sistema e editores
+*.log
+.DS_Store
+.vscode/
+.idea/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
