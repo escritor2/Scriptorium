@@ -6,13 +6,20 @@ export async function POST(req: Request) {
   const autor = await autorLogado();
   if (!autor) return NextResponse.json({ erro: "Sem sessão." }, { status: 401 });
 
-  const { livro_id, titulo, conteudo } = await req.json();
+  const { livro_id, titulo, conteudo, status: corpoStatus, publicado_em: publicadoEmBruto } = await req.json();
   if (!livro_id || !titulo || !conteudo) {
     return NextResponse.json({ erro: "Preencha todos os campos." }, { status: 400 });
   }
 
   // client autenticado do próprio autor. A policy "capitulos: dono do livro
   // cria" já confere no banco se livro_id pertence a este autor — se não
+  const status = corpoStatus === "rascunho" ? "rascunho" : "publicado";
+  let publicado_em: string | null = null;
+  if (typeof publicadoEmBruto === "string" && publicadoEmBruto) {
+    const t = new Date(publicadoEmBruto).getTime();
+    if (!Number.isFinite(t)) return NextResponse.json({ erro: "Data de publicação inválida." }, { status: 400 });
+    publicado_em = new Date(t).toISOString();
+  } else if (status === "publicado") publicado_em = new Date().toISOString();
   // pertencer, o insert falha (RLS), mesmo que o livro_id venha manipulado.
   const supabase = await supabaseServer();
 
@@ -27,7 +34,7 @@ export async function POST(req: Request) {
 
   const { data, error } = await supabase
     .from("capitulos")
-    .insert({ livro_id, numero, titulo, conteudo })
+    .insert({ livro_id, numero, titulo, conteudo, status, publicado_em })
     .select()
     .single();
 

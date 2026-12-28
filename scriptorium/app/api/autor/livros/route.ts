@@ -11,6 +11,10 @@ export async function POST(req: Request) {
   const titulo = String(form.get("titulo") || "").trim();
   const genero = String(form.get("genero") || "").trim();
   const descricao = String(form.get("descricao") || "").trim();
+  const sinopse = String(form.get("sinopse") || "").trim() || null;
+  const status = String(form.get("status") || "em_andamento") === "concluido" ? "concluido" : "em_andamento";
+  const tags = String(form.get("tags") || "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 12);
+  if (sinopse && sinopse.length > 5000) return NextResponse.json({ erro: "A sinopse pode ter no máximo 5000 caracteres." }, { status: 400 });
 
   if (!titulo || !descricao) {
     return NextResponse.json({ erro: "Título e descrição são obrigatórios." }, { status: 400 });
@@ -38,7 +42,7 @@ export async function POST(req: Request) {
   const supabase = await supabaseServer();
   const { data, error } = await supabase
     .from("livros")
-    .insert({ titulo, genero, descricao, capa_url, autor_id: autor.id })
+    .insert({ titulo, genero, descricao, sinopse, status, tags, capa_url, autor_id: autor.id })
     .select()
     .single();
 

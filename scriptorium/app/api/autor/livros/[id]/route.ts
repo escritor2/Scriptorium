@@ -9,7 +9,7 @@ export async function PATCH(req: Request) {
 
   const id = req.url.split("/api/autor/livros/")[1].split("?")[0];
   const form = await req.formData();
-  const atualizacao: Record<string, string> = {};
+  const atualizacao: Record<string, unknown> = {};
 
   const titulo = String(form.get("titulo") || "").trim();
   const genero = String(form.get("genero") || "").trim();
@@ -22,6 +22,14 @@ export async function PATCH(req: Request) {
     }
     atualizacao.descricao = descricao;
   }
+  if (form.has("sinopse")) {
+    const sinopse = String(form.get("sinopse") ?? "").trim();
+    if (sinopse.length > 5000) return NextResponse.json({ erro: "A sinopse pode ter no máximo 5000 caracteres." }, { status: 400 });
+    atualizacao.sinopse = sinopse || null;
+  }
+  const statusBruto = String(form.get("status") || "");
+  if (statusBruto === "em_andamento" || statusBruto === "concluido") atualizacao.status = statusBruto;
+  if (form.has("tags")) atualizacao.tags = String(form.get("tags") || "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean).slice(0, 12);
 
   const capa = form.get("capa");
   if (capa && capa instanceof File && capa.size > 0) {

@@ -28,10 +28,21 @@ export async function middleware(req: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const ehLogin = req.nextUrl.pathname === "/autor/login";
-  const ehCadastro = req.nextUrl.pathname === "/autor/cadastro";
+  const caminho = req.nextUrl.pathname;
+  const ehLogin = caminho === "/autor/login";
+  const ehCadastro = caminho === "/autor/cadastro";
+  const ehRecuperarSenha =
+    caminho === "/autor/recuperar-senha" || caminho === "/autor/nova-senha";
+  const reservados = new Set([
+    "login", "cadastro", "painel", "livro", "capitulo",
+    "perfil", "vincular-acervo", "recuperar-senha", "nova-senha",
+  ]);
+  const segmento = caminho.split("/")[2] ?? "";
+  const ehPerfilPublico =
+    /^\/autor\/[^/]+$/.test(caminho) && !reservados.has(segmento);
+  if (ehPerfilPublico) return res;
 
-  if (!user && !ehLogin && !ehCadastro) {
+  if (!user && !ehLogin && !ehCadastro && !ehRecuperarSenha) {
     return NextResponse.redirect(new URL("/autor/login", req.url));
   }
   if (user && (ehLogin || ehCadastro)) {
