@@ -39,6 +39,8 @@ function NovoCapituloForm() {
         livro_id: String(form.get("livro_id")),
         titulo: String(form.get("titulo")),
         conteudo: String(form.get("conteudo")),
+        status: String(form.get("status") || "publicado"),
+        publicado_em: form.get("publicado_em") ? new Date(String(form.get("publicado_em"))).toISOString() : null,
       }),
     });
     if (!res.ok) {
@@ -74,6 +76,13 @@ function NovoCapituloForm() {
         <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">TEXTO DO CAPÍTULO *</label>
         <textarea name="conteudo" required rows={14}
           className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none focus:border-[#e6c98a]" />
+        <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">PUBLICAÇÃO</label>
+        <select name="status" defaultValue="publicado" className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none">
+          <option value="publicado">Publicado</option>
+          <option value="rascunho">Rascunho (só você vê)</option>
+        </select>
+        <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">LIBERAR EM (só vale se publicado; vazio = agora)</label>
+        <input type="datetime-local" name="publicado_em" className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none" />
         {erro && <p className="text-sm text-red-400">{erro}</p>}
         <button className="placa mt-2" disabled={salvando}>
           {salvando ? "SALVANDO..." : "INSCREVER CAPÍTULO"}

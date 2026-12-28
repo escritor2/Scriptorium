@@ -2,6 +2,7 @@ import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import BackButton from "@/components/BackButton";
 import BotaoContinuar from "@/components/BotaoContinuar";
+import BotoesEstante from "@/components/BotoesEstante";
 import AvaliacoesLivro from "@/components/AvaliacoesLivro";
 import { tempoLeitura } from "@/lib/livros";
 
@@ -68,6 +69,7 @@ export default async function PaginaLivro({ params }: { params: Promise<{ id: st
               ))}
             </div>
           )}
+          <BotoesEstante livroId={id} />
           <BotaoContinuar livroId={id} numeros={caps.map((c) => c.numero as number)} />
         </div>
       </div>

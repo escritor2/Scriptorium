@@ -27,7 +27,7 @@ export default async function EditarLivro({ params }: { params: Promise<{ id: st
 
   const { data: capitulos } = await supabase
     .from("capitulos")
-    .select("id, numero, titulo, conteudo")
+    .select("id, numero, titulo, conteudo, status, publicado_em")
     .eq("livro_id", id)
     .order("numero", { ascending: true });
 
@@ -60,6 +60,7 @@ export default async function EditarLivro({ params }: { params: Promise<{ id: st
                 <p className="text-xs text-[#c9a86a]/50">
                   {cap.conteudo.length.toLocaleString("pt-BR")} caracteres
                 </p>
+                <p className="text-xs text-[#c9a86a]/50">{cap.status === "rascunho" ? "Rascunho" : cap.publicado_em && new Date(cap.publicado_em) > new Date() ? "Agendado para " + new Date(cap.publicado_em).toLocaleString("pt-BR") : "Publicado"}</p>
               </div>
               <Link href={"/autor/capitulo/" + cap.id + "/editar"} className="placa placa-escura">
                 EDITAR

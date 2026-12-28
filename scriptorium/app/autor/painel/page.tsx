@@ -24,6 +24,8 @@ export default async function Painel() {
           <Link href="/autor/livro/novo" className="placa">NOVO LIVRO</Link>
           <Link href="/autor/capitulo/novo" className="placa">NOVO CAPÍTULO</Link>
           <Link href="/livros" className="placa placa-escura">VER ACERVO COMPLETO</Link>
+          <Link href="/autor/perfil" className="placa placa-escura">MEU PERFIL</Link>
+          <Link href="/autor/vincular-acervo" className="placa placa-escura">LIGAR MEU ACERVO</Link>
           <form action="/api/autor/logout" method="POST">
             <button className="placa placa-escura">SAIR</button>
           </form>

@@ -12,6 +12,8 @@ export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
   const [salvando, setSalvando] = useState(false);
   const [apagando, setApagando] = useState(false);
   const [erro, setErro] = useState("");
+  const [status, setStatus] = useState<"rascunho" | "publicado">(capitulo.status ?? "publicado");
+  const [publicadoEm, setPublicadoEm] = useState(capitulo.publicado_em ? new Date(new Date(capitulo.publicado_em).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 
   // rascunho automático no navegador
   useEffect(() => {
@@ -51,7 +53,7 @@ export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
     const res = await fetch("/api/autor/capitulos/" + capitulo.id, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ titulo, conteudo }),
+      body: JSON.stringify({ titulo, conteudo, status, publicado_em: publicadoEm ? new Date(publicadoEm).toISOString() : null }),
     });
     if (!res.ok) {
       const data = await res.json().catch(() => null);
@@ -102,6 +104,15 @@ export default function FormCapitulo({ capitulo }: { capitulo: Capitulo }) {
         className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none focus:border-[#e6c98a]"
       />
       <p className="text-xs text-[#c9a86a]/50">{conteudo.length.toLocaleString("pt-BR")} caracteres</p>
+      <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">PUBLICAÇÃO</label>
+      <select value={status} onChange={(e) => setStatus(e.target.value as "rascunho" | "publicado")} className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none">
+        <option value="publicado">Publicado</option>
+        <option value="rascunho">Rascunho (só você vê)</option>
+      </select>
+      {status === "publicado" && (<>
+        <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">LIBERAR EM (vazio = agora; data futura = agendado)</label>
+        <input type="datetime-local" value={publicadoEm} onChange={(e) => setPublicadoEm(e.target.value)} className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none" />
+      </>)}
       {erro && <p className="text-sm text-red-400">{erro}</p>}
       <div className="flex flex-wrap gap-3">
         <button className="placa" disabled={salvando || apagando}>

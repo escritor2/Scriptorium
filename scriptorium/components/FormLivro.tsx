@@ -61,6 +61,19 @@ export default function FormLivro({ inicial }: { inicial?: Livro }) {
         className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] file:mr-3 file:border-0 file:bg-[#c9a86a] file:px-3 file:py-1 file:font-serif file:text-[#0b1020]"
       />
       {inicial?.capa_url && <p className="text-xs text-[#c9a86a]/60">Deixe em branco pra manter a capa atual.</p>}
+      <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">STATUS</label>
+      <select name="status" defaultValue={inicial?.status ?? "em_andamento"}
+        className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none">
+        <option value="em_andamento">Em andamento</option>
+        <option value="concluido">Concluído</option>
+      </select>
+      <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">SINOPSE COMPLETA (opcional)</label>
+      <textarea name="sinopse" defaultValue={inicial?.sinopse ?? ""} rows={6} maxLength={5000}
+        className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none focus:border-[#e6c98a]" />
+      <label className="font-title text-[0.65rem] tracking-[0.25em] text-[#c9a86a]">TAGS (separadas por vírgula)</label>
+      <input name="tags" defaultValue={(inicial?.tags ?? []).join(", ")}
+        placeholder="fantasia, romance, aventura"
+        className="rounded border border-[#c9a86a]/40 bg-[#0b1020] px-3 py-2 text-[#e8e3d8] outline-none focus:border-[#e6c98a]" />
       {erro && <p className="text-sm text-red-400">{erro}</p>}
       <button className="placa mt-2" disabled={salvando}>
         {salvando ? "SALVANDO..." : "SALVAR E PUBLICAR"}

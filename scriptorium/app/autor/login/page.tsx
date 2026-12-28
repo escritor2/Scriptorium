@@ -59,6 +59,9 @@ export default function Login() {
             Torne-se um autor
           </Link>
         </p>
+        <p className="text-center text-sm text-[#c9a86a]/70">
+          <Link href="/autor/recuperar-senha" className="text-[#e6c98a] underline">Esqueci minha senha</Link>
+        </p>
       </form>
     </section>
   );
